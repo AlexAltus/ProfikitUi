@@ -1,0 +1,9 @@
+<div class="item"
+     [style.background-color]="cbItem?.color">
+  <div class="name">
+    {{cbItem?.name}}
+  </div>
+  <div class="dots"
+       (click)="openMenu($event)"><img src="assets/icons/vert-dots.svg"
+         alt="icon"></div>
+</div>

@@ -1,0 +1,163 @@
+<div [@fadeInOut]
+     class="btn-wrapper"
+     [class.mobile]="isMobile"
+     [class.menu-collapsed]="isMenuCollapsed()">
+  <div class="control_buttons">
+    <a role="button"
+       [className]="'back-to-products ' + selectedLanguage()"
+       (click)="backToProducts()">
+      <div [className]="'back-to-products-text ' + selectedLanguage()">{{ 'PAGES.COMPETITORS_PRODUCTS.BACK_TO_PRODUCTS'
+        | translate }}</div>
+    </a>
+    <a role="button"
+       [className]="'add-comp-link-button ' + selectedLanguage()"
+       (click)="openAddCompLinksModal()">
+      <div [className]="'add-comp-link-button-text ' + selectedLanguage()">{{
+        'PAGES.COMPETITORS_PRODUCTS.ADD_COMPETITOR_LINK' | translate }}</div>
+    </a>
+    <a role="button"
+       [className]="'find-competitors ' + selectedLanguage()"
+       (click)="openAutoSearchModal()">
+      <div [className]="'find-competitors-text ' + selectedLanguage()">
+        <div>
+          {{ 'PAGES.COMPETITORS_PRODUCTS.FIND_COMPETITORS' | translate }}
+        </div>
+        <div style="display: flex;">
+          <img style="width: 20px;"
+               src="assets/icons/magic_stick_icon.svg"
+               alt="icon">
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="product_id_block">
+    <p>{{ 'PAGES.COMPETITORS_PRODUCTS.PRODUCT_ID' | translate }}</p>
+    <div class="product_id_copy">
+      <img *ngIf="!copyInProgress"
+           src="assets/icons/copy_icon.svg"
+           alt="copy"
+           (click)="copyToClipboard()">
+      <img *ngIf="copyInProgress"
+           src="assets/icons/copy_icon_done.svg"
+           alt="copied">
+      <p class="id_container">{{ id() }}</p>
+    </div>
+  </div>
+</div>
+<div class="table-header-wrapper"
+     style="display: flex; flex-direction: column;"
+     [class.menu-collapsed]="isMenuCollapsed()">
+  <good-card-tall [goodId]="id()"
+                  *ngIf="isMobile"
+                  [isMobile]="isMobile"
+                  class="mobile-good-tall-card"
+                  (openMenuForId)="openContextMenuForOwnProduct($event.event)">
+  </good-card-tall>
+  <div style="display: flex; width: 100%;">
+    <div class="table-header-wrapper2">
+      <div class="table-header">
+        <div class="header-item"></div>
+        <div class="header-item"
+             (click)="sortData('position')">{{ 'PAGES.COMPETITORS_PRODUCTS.POSITION' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('competitor')">{{ 'PAGES.COMPETITORS_PRODUCTS.COMPETITOR' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('price')">{{ 'PAGES.COMPETITORS_PRODUCTS.PRICE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('difference')">{{ 'PAGES.COMPETITORS_PRODUCTS.DIFFERENCE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('available')">{{ 'PAGES.COMPETITORS_PRODUCTS.AVAILABLE' | translate }}</div>
+        <div class="header-item"
+             (click)="sortData('lastUpdate')">{{ 'PAGES.COMPETITORS_PRODUCTS.LAST_UPDATE' | translate }}</div>
+        <div class="header-item">{{ 'PAGES.COMPETITORS_PRODUCTS.ACTIONS' | translate }}</div>
+      </div>
+    </div>
+    <div class="table-header-filler"
+         [class.no-tall-card]="isMobile"
+         [class.menu-collapsed]="isMenuCollapsed()">
+
+    </div>
+  </div>
+</div>
+<div class="main-container"
+     [class.no-tall-card]="isMobile">
+  <div class="table"
+       [class.no-tall-card]="isMobile">
+    <div class="table-row"
+         *ngFor="let item of filteredProducts(); let i = index;">
+      <div class="row-item row-item-left"
+           [class.marker-light-green]="item.isOwn">
+        <img class="good-image"
+             style="margin-left: 10px; width: 22px;"
+             [src]="item.linkToIcon" />
+      </div>
+      <div class="row-item row-item-position">{{ item.position }}</div>
+      <div class="row-item row-item-competitor-name"><a href="{{ item.linkToProduct }}"
+           target="_blank">{{ item.competitorName }}</a></div>
+      <div class="row-item row-item-vertical">
+        <div class="competitor-previous-price">
+          {{ item.previousPrice }}
+          <!-- {{ item.previousPrice | currency: currencyCode():'symbol':'1.2-2':locale() }} -->
+        </div>
+        <div class="competitor-current-price">
+          {{ item.currentPrice }}
+          <!-- {{ item.currentPrice | currency: currencyCode():'symbol':'1.2-2':locale() }} -->
+        </div>
+        <div class="last-changes">
+          {{ item.lastPriceChanged | dateDifference }}
+        </div>
+      </div>
+      <div class="row-item row-item-vertical">
+        <div class="price-difference">
+          <span class="price-difference-labels">{{ 'PAGES.COMPETITORS_PRODUCTS.YOU' | translate }}</span><span
+                class="client-price-difference">{{ item.clientDifference
+            > 0 ? '+' + item.clientDifference : item.clientDifference }}%</span>
+        </div>
+        <div class="price-difference">
+          <span class="price-difference-labels">{{ 'PAGES.COMPETITORS_PRODUCTS.AVERAGE' | translate }}</span><span
+                class="average-price-difference">{{
+            item.averageDifference > 0 ? '+' + item.averageDifference : item.averageDifference }}%</span>
+        </div>
+      </div>
+      <div class="row-item">
+        <img *ngIf="item.isAvailable"
+             src="assets/images/check-mark.png" />
+        <img *ngIf="!item.isAvailable"
+             src="assets/icons/red-cross.svg" />
+        <!-- <span [class]="item.isFreeDelivery ? 'delivery-yes' : 'delivery-no'">{{item.isFreeDelivery ? 'v' : '-'}}</span> -->
+      </div>
+      <div class="row-item row-item-vertical">
+        <div class="price-last">
+          <img class="price-last-check-img"
+               src="assets/icons/last-check.svg"
+               alt="icon" />
+          <div class="price-last-check"
+               [innerHTML]="item?.lastCheck | dateCustomFormat:false"></div>
+        </div>
+        <div class="price-last">
+          <img class="price-last-changed-img"
+               src="assets/icons/price-changed.svg"
+               alt="icon" />
+          <div class="price-last-changed"
+               [innerHTML]="item?.lastPriceChanged | dateCustomFormat:false"></div>
+        </div>
+      </div>
+      <!-- <div class="row-item"></div>{{ item.lastCheck | dateCustomFormat }} / {{ item.lastPriceChanged | dateCustomFormat }}</div> -->
+      <div class="row-item row-item-right">
+        <!-- Placeholder for actions (e.g., buttons, menus) -->
+        <div class="button-actions"
+             (click)="openContextMenu($event, item.id, item.isOwn)"><span class="action-dot no-select">.</span><span
+                class="action-dot no-select">.</span><span class="action-dot no-select">.</span></div>
+        <!-- <button (click)="performAction(item)">...</button> -->
+      </div>
+    </div>
+  </div>
+  <good-card-tall [goodId]="id()"
+                  *ngIf="!isMobile"
+                  (openMenuForId)="openContextMenuForOwnProduct($event.event)"
+                  class="good-tall-card"></good-card-tall>
+  <!-- to hide card <good-card-tall [@dumbParent] *ngIf="isCardVisible" [goodId]="id" class="good-tall-card"></good-card-tall> -->
+</div>
+<context-menu #contextMenu
+              [menuItems]="menuItems"
+              (onClose)="onCloseContextMenu()"></context-menu>

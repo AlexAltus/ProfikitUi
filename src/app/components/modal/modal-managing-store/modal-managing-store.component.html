@@ -1,0 +1,58 @@
+<div class="modal-container">
+  <button class="close-button"
+          style="right: 20px; top: 20px;"
+          (click)="close()">&times;</button>
+  <div class="title">
+    <h2>{{modalName}}</h2>
+    <div>
+      <h2>'{{domainName}}'</h2>
+    </div>
+  </div>
+  <div class="main-content-area-manually">
+    <div></div>
+    <div>
+      <div class="checkbox-and-dropdown">
+        <div class="checkbox-container">
+          <input type="checkbox"
+                 id="sync-checkbox"
+                 [(ngModel)]="isSynced" />
+          <label for="sync-checkbox"
+                 class="checkbox-label">
+            <span class="custom-checkbox"></span>
+            {{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.SYNCHRONIZATION' | translate}}
+          </label>
+        </div>
+        <div>
+          <div class="enter-link">
+            {{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.SYNCHRONIZATION_FREQ' | translate}}
+          </div>
+          <input type="number"
+                 class="syncdays-input"
+                 [min]="minFrequency"
+                 [max]="maxFrequency"
+                 [step]="stepFrequency"
+                 [class.disabled]="!isSynced"
+                 [(ngModel)]="syncFrequency"
+                 (change)="validateValue()"
+                 [disabled]="!isSynced" />
+        </div>
+      </div>
+      <div style="
+      height: 22px;
+      color: red;
+      margin-top: 10px;
+      text-align: right;
+      padding-right: 70px;">
+        {{ errorMessage }}
+      </div>
+    </div>
+    <div>
+      <a role="button"
+         (click)="updateCompetitorOrStore()"
+         [class.margined]="isLoading"
+         class="btn-add-store">{{ 'PAGES.MY_STORES.MODAL_MANAGING_STORE.UPDATE' | translate}}</a>
+      <div class="small-spinner"
+           *ngIf="isLoading"></div>
+    </div>
+  </div>
+</div>

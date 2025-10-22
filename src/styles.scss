@@ -1,0 +1,160 @@
+/* You can add global styles to this file, and also import other style files */
+@import "./shared.scss";
+@import "@angular/cdk/overlay-prebuilt.css";
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.date-pipe-style {
+  color: $dark-gray-background;
+  font-family: "Baloo2-Medium", "Roboto";
+  font-size: 13px;
+}
+
+::-webkit-scrollbar {
+  width: 0.8vw;
+  height: 7px;
+}
+
+::-webkit-scrollbar-button {
+  height: 0px;
+  background-color: #ffffff;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ffffff;
+}
+
+::-webkit-scrollbar-track-piece {
+  background-color: #e7e7e7;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a7a7a7;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #ffffff;
+}
+
+::-webkit-resizer {
+  background-color: #a7a7a7;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336;
+  --mat-snack-bar-button-color: white;
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.no-select {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Standard */
+}
+
+.small-spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: smallspin 2s linear infinite;
+}
+
+@keyframes smallspin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 12px;
+  background-color: #e0e0e0;
+  color: #343434;
+  border: none;
+  border-radius: 50%;
+  font-size: 30px !important;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  filter: brightness(106%);
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+}
+
+input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+}
+
+.custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background-color: #e0e0e0;
+  margin-right: 10px;
+  display: inline-block;
+  position: relative;
+  overflow: hidden; /* Added overflow hidden */
+}
+
+.custom-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  transform: translate(-50%, -50%) scale(1);
+  transition: background-color 0.4s ease-in-out;
+}
+
+input[type="checkbox"]:checked + .checkbox-label .custom-checkbox::after {
+  background-color: #007bff;
+  animation: fillBlue 0.4s forwards;
+}
+
+@keyframes fillBlue {
+  0% {
+    width: 0;
+    height: 0;
+  }
+  100% {
+    width: 100%;
+    height: 100%;
+  }
+}

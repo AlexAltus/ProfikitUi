@@ -1,0 +1,15 @@
+<div style="margin-top: 100px; margin-left: 50px;">
+    <span style="font-family: Baloo2-SemiBold, Roboto; font-size: 20px;">
+        {{ 'PAGES.SETTINGS.SELECT_LANGUAGE' | translate }}
+    </span>
+    <div style="cursor: pointer;">
+        <simple-dropdown [items]="languagesToSelect()"
+                         [width]="'500px'"
+                         [height]="'100px'"
+                         style="justify-content: start;"
+                         [isOpen]="isLanguageDropdownOpen"
+                         [selectedItem]="selectedLanguageObj()"
+                         (itemSelected)="onLanguageSelected($event)">
+        </simple-dropdown>
+    </div>
+</div>

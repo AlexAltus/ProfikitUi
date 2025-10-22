@@ -1,0 +1,41 @@
+<div class="modal-container">
+  <button class="close-button"
+          style="right: 29px; top: 20px;"
+          (click)="close()">&times;</button>
+  <div class="title">
+    <h2>{{ 'MODAL_MANAGE_PROFILES.TITLE' | translate }}</h2>
+  </div>
+  <div class="content">
+    <div class="list-wrapper">
+      <div class="added-products-list">
+        <div *ngFor="let pr of profileObjects(); let i = index;"
+             [ngStyle]="{'margin-top': i === 0 ? '15px' : '0'}"
+             style="width: calc(100% - 30px); height: 40px; flex-shrink: 0; display: flex; justify-content: start;">
+          <div class="selected-product-container">
+            {{pr.name}}
+          </div>
+          <img class="minus-icon"
+               (click)="editProfile(pr)"
+               src="assets/icons/pencil_icon.svg"
+               alt="icon">
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 25px; justify-content: center; align-items: center; width: 100%;">
+      <a role="button"
+         (click)="close()"
+         class="btn">
+        <div>
+          {{ 'MODAL_MANAGE_PROFILES.OK' | translate }}
+        </div>
+      </a>
+      <a role="button"
+         (click)="createProfile()"
+         class="btn btn-add-profile">
+        <div>
+          {{ 'MODAL_MANAGE_PROFILES.CREATE_NEW_PROFILE' | translate }}
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

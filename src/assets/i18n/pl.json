@@ -1,0 +1,260 @@
+{
+  "SIDEBAR": {
+    "MENU": {
+      "ANALYTICS": "Analizy",
+      "PRODUCTS": "Produkty",
+      "MY_STORES": "Moje sklepy",
+      "COMPETITORS": "Konkurenci",
+      "CATEGORIES_BRANDS": "Kategorie i marki",
+      "SUPPORT": "Wsparcie",
+      "SETTINGS": "Ustawienia",
+      "LOGOUT": "Wyloguj się",
+      "MANAGE_PROFILES": "Zarządzaj profilami"
+    }
+  },
+  "NEXT_CHECK_AT": "Następna kontrola o",
+  "DATE_CUSTOM_FORMAT_PIPE": {
+    "SECONDS_AGO": "sekund temu",
+    "MINUTES_AGO": "minut temu",
+    "HOURS_AGO": "godzin temu",
+    "DAYS_AGO": "dni temu",
+    "SECOND_AGO": "sekundę temu",
+    "MINUTE_AGO": "minutę temu",
+    "HOUR_AGO": "godzinę temu",
+    "DAY_AGO": "dzień temu"
+  },
+  "CONTEXT_MENU": {
+    "MANAGE": "Zarządzaj",
+    "DELETE": "Usuń"
+  },
+  "PAGES": {
+    "PRODUCTS": {
+      "TITLE": "Produkty",
+      "COMPONENTS": {
+        "GOOD_CARD": {
+          "MIN_MAX": "Min / max",
+          "YOUR_PRICE": "Twoja cena",
+          "LAST_CHECK": "Ostatnia kontrola",
+          "LAST_PRICE_CHANGE": "Ostatnia zmiana ceny"
+        },
+        "PAGINATOR": {
+          "TOTAL": "razem",
+          "PRODUCTS": "produkty",
+          "ITEMS": "przedmioty",
+          "ON_PAGE": "na stronie"
+        },
+        "GOODS_BTN_BAR": {
+          "ADD_PRODUCT": "Dodaj produkt",
+          "SELECTED": "wybrane",
+          "SEARCH": "Szukaj"
+        },
+        "MODAL_ADD_PRODUCT": {
+          "TITLE": "DODAWANIE PRODUKTÓW",
+          "TAB_MANUALLY": "RĘCZNIE",
+          "TAB_AUTO": "AUTOMATYCZNIE",
+          "TYPE_IN_COMPETITOR": "Wpisz linki linia po linii",
+          "ADD_PR_AND_PARSE": "Dodaj produkty i analizuj",
+          "IF_YOU_HAVE": "Jeśli masz stronę internetową i chcesz automatycznie zeskrobać z niej wszystkie produkty, ta funkcja jest dla Ciebie.",
+          "YOU_CAN_SCAN": "Możesz zeskanować",
+          "ONE_WEB_SITE": "1 stronę internetową w ciągu 24 godzin",
+          "IF_YOU_NEED": "Jeśli potrzebujesz więcej możliwości, skontaktuj się z nami pod adresem",
+          "SUPPORT": "wsparcie",
+          "ENTER_LINK": "Wprowadź link do swojej strony internetowej",
+          "SCRAPE_PRODUCTS": "Zeskrob produkty i analizuj"
+        },
+        "GOODS_GRID_LIST": {
+          "NAME": "Nazwa",
+          "CATEGORY": "Kategoria",
+          "BRAND": "Marka",
+          "POSITION": "Pozycja",
+          "MIN_MAX": "Min / Max",
+          "YOUR_PRICE": "Twoja Cena",
+          "LAST_CHECK": "Ostatnia Kontrola",
+          "LAST_PRICE_CHANGE": "Ostatnia Zmiana Ceny",
+          "ACTIONS": "Akcje"
+        },
+        "MODAL_DELETE_PRODUCTS": {
+          "TITLE": "Potwierdź usunięcie",
+          "DESCRIPTION": "Czy na pewno chcesz usunąć <value> wybranych produktów?"
+        }
+      }
+    },
+    "ANALYTICS": {
+      "TITLE": "Analizy"
+    },
+    "MY_STORES": {
+      "TITLE": "Moje Sklepy",
+      "ADD_STORE_BTN": "Dodaj Sklep",
+      "REMOVAL_MESSAGE": "Czy na pewno chcesz usunąć ten sklep i wszystkie powiązane produkty?",
+      "TABLE_HEADERS": {
+        "STORE": "Sklep",
+        "NUMBER_OF_PRODUCTS": "Liczba produktów",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "LAST_CHECK": "Ostatnia kontrola",
+        "ACTIONS": "Akcje"
+      },
+      "MODAL_ADD_STORE": {
+        "TITLE": "DODAWANIE MOJEGO SKLEPU",
+        "DESCRIPTION": "Wprowadź link do swojego sklepu",
+        "ADD_STORE": "Dodaj sklep"
+      },
+      "MODAL_MANAGING_STORE": {
+        "MANAGING": "ZARZĄDZANIE",
+        "COMPETITOR": "KONKURENT",
+        "STORE": "SKLEP",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "SYNCHRONIZATION_FREQ": "Częstotliwość synchronizacji, co:",
+        "UPDATE": "Aktualizuj"
+      }
+    },
+    "COMPETITORS": {
+      "TITLE": "Konkurenci",
+      "ADD_COMPETITOR_BTN": "Dodaj Konkurenta",
+      "REMOVAL_MESSAGE": "Czy na pewno chcesz usunąć tego konkurenta i wszystkie powiązane produkty?",
+      "TABLE_HEADERS": {
+        "COMPETITOR": "Konkurent",
+        "NUMBER_OF_PRODUCTS": "Liczba produktów",
+        "SYNCHRONIZATION": "Synchronizacja",
+        "LAST_CHECK": "Ostatnia kontrola",
+        "ACTIONS": "Akcje"
+      },
+      "MODAL_ADD_COMPETITOR": {
+        "TITLE": "DODAWANIE KONKURENTA",
+        "MANUALLY": "RĘCZNIE",
+        "AUTOMATICALLY": "AUTOMATYCZNIE",
+        "IF_YOU_DONT_KNOW": "Jeśli nie wiesz, kim są twoi konkurenci, przejdź na zakładkę „AUTOMATYCZNIE”, a system wybierze twoich konkurentów na podstawie twoich produktów.",
+        "ENTER_LINK": "Wprowadź link do strony konkurenta",
+        "ADD_COMPETITOR": "Dodaj konkurenta",
+        "THE_FEATURE": "Funkcja jest w trakcie opracowywania, wkrótce będzie dostępna!",
+        "ERROR_MSG": "* Wystąpił błąd podczas dodawania sklepu. Proszę spróbować ponownie."
+      }
+    },
+    "COMPETITORS_PRODUCTS": {
+      "TITLE": "Produkty",
+      "BACK_TO_PRODUCTS": "Powrót do produktów",
+      "ADD_COMPETITOR_LINK": "Dodaj link konkurenta",
+      "FIND_COMPETITORS": "Znajdź konkurentów",
+      "PRODUCT_ID": "ID produktu",
+      "POSITION": "Pozycja",
+      "COMPETITOR": "Konkurent",
+      "PRICE": "Cena",
+      "DIFFERENCE": "Różnica",
+      "AVAILABLE": "Dostępny",
+      "LAST_UPDATE": "Ostatnia aktualizacja",
+      "ACTIONS": "Akcje",
+      "YOU": "Ty",
+      "AVERAGE": "Średnia",
+      "PRODUCT_CARD": {
+        "PRODUCT_DETAILS": "Szczegóły produktu",
+        "YOUR_POSITION": "Twoja pozycja",
+        "YOUR_PRICE": "Twoja cena",
+        "ACTIONS": "Akcje",
+        "PRODUCT_IS_NOT_AVAILABLE": "Twój produkt jest niedostępny",
+        "MIN_MAX": "Min / Max",
+        "AVERAGE": "Średnia",
+        "MIN": "Min",
+        "MAX": "Max"
+      },
+      "MODAL_REMOVE": {
+        "MESSAGE_FOR_OWN_1": "Czy na pewno chcesz usunąć produkt z własnego sklepu?",
+        "MESSAGE_FOR_OWN_2": "Wszystkie produkty konkurentów również zostaną usunięte.",
+        "MESSAGE_FOR_COMPETITOR": "Czy na pewno chcesz usunąć produkt u tego konkurenta <value>?"
+      },
+      "MODAL_ADD_COMPETITOR_LINKS": {
+        "TITLE": "DODAWANIE LINKÓW KONKURENTÓW",
+        "DESCRIPTION_1": "Możesz automatycznie uzyskać podobne produkty konkurentów, klikając na zakładkę \"Konkurenci\" w",
+        "DESCRIPTION_2": "lewym menu i dostosowując swoich konkurentów",
+        "HINT": "Wpisz linki konkurentów linia po linii",
+        "BUTTON": "Dodaj linki konkurentów i analizuj"
+      }
+    },
+    "CATEGORIES_BRANDS": {
+      "TITLE": "Kategorie i Marki",
+      "CATEGORIES": "Kategorie",
+      "BRANDS": "Marki",
+      "SEARCH": "Szukaj",
+      "ADD_CATEGORY": "Dodaj kategorię",
+      "ADD_BRAND": "Dodaj markę",
+      "MODAL_ADD_CAT_BRAND": {
+        "NAME_OF_CATEGORY": "Nazwa kategorii",
+        "NAME_OF_BRAND": "Nazwa marki",
+        "COLOR_OF_CATEGORY": "Kolor kategorii",
+        "COLOR_OF_BRAND": "Kolor marki",
+        "ADDING": {
+          "CATEGORY": "DODAWANIE KATEGORII",
+          "BRAND": "DODAWANIE MARKI",
+          "CATEGORY_SM": "Dodaj kategorię",
+          "BRAND_SM": "Dodaj markę",
+          "CATEGORY_SM_AND_ASS": "Dodaj kategorię i przypisz produkty",
+          "BRAND_SM_AND_ASS": "Dodaj markę i przypisz produkty"
+        },
+        "EDITING": {
+          "CATEGORY": "EDYTOWANIE KATEGORII",
+          "BRAND": "EDYTOWANIE MARKI",
+          "CATEGORY_SM": "Zaktualizuj kategorię",
+          "BRAND_SM": "Zaktualizuj markę",
+          "CATEGORY_SM_AND_ASS": "Zaktualizuj kategorię i przypisz produkty",
+          "BRAND_SM_AND_ASS": "Zaktualizuj markę i przypisz produkty"
+        }
+      },
+      "MODAL_ASSIGN_PRODUCTS": {
+        "CAT_TITLE": "PRZYPISYWANIE PRODUKTÓW DO KATEGORII",
+        "BRAND_TITLE": "PRZYPISYWANIE PRODUKTÓW DO MARKI",
+        "SAVE_CHANGES": "Zapisz zmiany"
+      }
+    },
+    "SUPPORT": {
+      "TITLE": "Wsparcie",
+      "CONTACTS": "W razie jakichkolwiek pytań prosimy o kontakt z naszym zespołem wsparcia:",
+      "MAIL": "Poczta"
+    },
+    "SETTINGS": {
+      "TITLE": "Ustawienia",
+      "SELECT_LANGUAGE": "Wybierz język:"
+    }
+  },
+  "COMMON_MODALS": {
+    "CONFIRM": {
+      "CONFIRM_REMOVAL": "Potwierdź usunięcie",
+      "CANCEL": "Anuluj",
+      "DELETE": "Usuń"
+    }
+  },
+  "MODAL_MANAGE_PROFILES": {
+    "TITLE": "ZARZĄDZAJ PROFILAMI",
+    "OK": "Ok",
+    "CREATE_NEW_PROFILE": "Utwórz nowy profil",
+    "MODAL_ADD_EDIT_PROFILE": {
+      "TITLE_EDIT": "EDYTOWANIE PROFILU",
+      "TITLE_ADD": "DODAWANIE PROFILU",
+      "NAME_OF_PROFILE": "Nazwa profilu:",
+      "SELECT_HOURS": "Wybierz godziny, kiedy skanowanie rozpocznie się każdego dnia:",
+      "SELECTED_SCANS": "Wybrane skany na dzień to",
+      "MAXIMUM_IS": "Maksimum to",
+      "YOU_CAN": "Możesz",
+      "UPGRADE": "zaktualizować",
+      "YOUR_TARIFF": "swój taryfę.",
+      "BTN_ADD": "Dodaj",
+      "BTN_SAVE": "Zapisz",
+      "BTN_CANCEL": "Anuluj"
+    }
+  },
+  "MODAL_AUTO_SEARCH": {
+    "TITLE": "AUTOMATYCZNE WYSZUKIWANIE PRODUKTÓW KONKURENCJI",
+    "SEARCH_COUNTRY_LABEL": "Kraj wyszukiwania:",
+    "SEARCH_COUNTRY_PLACEHOLDER": "Wybierz kraj",
+    "MAX_COMPETITORS_LABEL": "Maksymalna liczba konkurentów na jeden produkt:",
+    "ADD_ONLY_CHECKBOX": "Dodaj tylko, jeśli witryna jest na liście priorytetów",
+    "ENTER_LINK_LABEL": "Wprowadź link, aby dodać do listy priorytetów",
+    "ADD_BTN": "Dodaj",
+    "START_SEARCH_BTN": "Rozpocznij wyszukiwanie",
+    "ERRORS": {
+      "EMPTY_LINK": "*pole linku jest puste",
+      "INVALID_LINK": "*nieprawidłowy link",
+      "NO_COUNTRY": "*kraj nie został wybrany",
+      "EMPY_PRIORITY_LIST": "*lista priorytetów nie może być pusta, jeśli używana jest tylko lista priorytetów",
+      "LINK_IS_THERE": "*link jest już na liście"
+    }
+  },
+  "SEARCH": "Szukaj"
+}

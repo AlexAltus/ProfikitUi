@@ -1,0 +1,36 @@
+.item {
+  display: flex;
+  background-color: #d9d9d9;
+  height: 50px;
+  border-radius: 5px;
+  justify-content: space-between;
+}
+
+.image {
+  margin-top: 10px;
+  margin-left: 10px;
+  img {
+    border-radius: 5px;
+    width: 30px;
+  }
+}
+
+.name {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #343434;
+  font-family: "Baloo2-Bold", "Roboto";
+  font-size: 16px;
+  font-style: normal;
+  line-height: normal;
+}
+
+.dots {
+  margin-top: 17px;
+  margin-right: 10px;
+  & img:hover {
+    cursor: pointer;
+  }
+}

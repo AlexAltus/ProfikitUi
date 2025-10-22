@@ -1,0 +1,297 @@
+@import "../../../shared.scss";
+
+.good-card {
+  // margin: 1px 1px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+  padding-left: 20px;
+  padding-right: 22px;
+  display: grid;
+  position: relative;
+  grid-template-areas:
+    "title title title image"
+    "category brand freeplace image"
+    "minmaxprice ranking ranking minmaxpricevalue"
+    "clientprice ranking ranking clientpricevalue"
+    "lastcheck lastcheckvalue lastcheckvalue lastcheckvalue"
+    "lastpricech lastpricechvalue lastpricechvalue lastpricechvalue";
+  grid-template-columns: 28% 28% 28% 16%;
+  grid-template-rows: 55px 17px 40px 40px 39px 40px;
+  background-color: $light-gray-background;
+  border-radius: 15px;
+  gap: 1px;
+  font-family: Baloo2, "Roboto";
+  height: 215px;
+  transition: width 0.5s ease-in-out;
+  position: relative;
+  transition: background-color 0.1s ease-in-out;
+
+  &:hover {
+    background-color: #f0f0f0;
+    transition: background-color 0.1s ease-in-out;
+
+    .good-ranking div {
+      background-color: #f0f0f0;
+      transition: background-color 0.1s ease-in-out;
+    }
+  }
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #8e98fc;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 102;
+  border-radius: 15px;
+}
+
+.good-card.selected {
+  background-color: rgba(142, 152, 252, 0.2);
+  /* #8E98FC with 20% opacity */
+}
+
+.good-brand {
+  grid-area: brand;
+  background-color: $dark-gray-background;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  align-self: baseline;
+  padding: 0px 8px;
+  max-width: 150px;
+  font-size: 12px;
+  margin-left: -5px;
+  margin-left: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.good-image {
+  grid-area: image;
+  width: 65px;
+  height: 65px;
+  right: 0;
+  position: absolute;
+  border-radius: 10px;
+  border: 1px #dddddd solid;
+  mix-blend-mode: multiply;
+}
+
+.good-clientpricevalue.product-unavailable {
+  color: grey;
+}
+
+.good-clientpricevalue img {
+  margin-right: 3px;
+}
+
+.good-title {
+  grid-area: title;
+  font-size: 15px;
+  font-family: "Baloo2", "Roboto";
+  margin-top: 0px;
+  margin-bottom: 0;
+  position: absolute;
+  width: 95%;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.good-category {
+  grid-area: category;
+  background-color: $dark-gray-background;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  align-self: baseline;
+  padding: 0px 8px;
+  max-width: 150px;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .good-title {
+    width: 100%;
+  }
+}
+
+.good-minmaxprice {
+  margin-top: 10px;
+  grid-area: minmaxprice;
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+  justify-content: start;
+  font-size: 16px;
+  font-family: "Baloo2-Medium", "Roboto";
+  color: $dark-gray-background;
+}
+
+.good-minmaxpricevalue {
+  grid-area: minmaxpricevalue;
+  margin-top: 30px;
+  padding-top: 15px;
+  margin-left: -35px;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  font-size: 16px;
+  font-family: "Baloo2-SemiBold", "Roboto";
+  font-weight: 600;
+  color: $dark-gray-background;
+}
+
+.good-minmaxpricevalue span:nth-child(1) {
+  color: $regular-orange;
+}
+
+.good-minmaxpricevalue span:nth-child(2) {
+  background: linear-gradient(to right, $regular-orange, $red-orange);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Hide the text color */
+  -webkit-text-fill-color: transparent;
+  /* For WebKit browsers */
+}
+
+.good-minmaxpricevalue span:nth-child(3) {
+  color: $red-orange;
+}
+
+.good-ranking {
+  grid-area: ranking;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.good-ranking div {
+  width: 79px;
+  background: $light-gray-background;
+  z-index: 100;
+  height: 43px;
+  display: flex;
+  margin-left: -50px;
+  margin-top: 20px;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 20px;
+  border: 1px solid $light-gray-border;
+  border-radius: 10px;
+  transition: background-color 0.1s ease-in-out;
+}
+
+.good-ranking.selected div {
+  background-color: rgba(142, 152, 252, 0.02);
+  /* #8E98FC with 20% opacity */
+}
+
+.ranking-number-first {
+  font-family: "Baloo2-ExtraBold", "Roboto";
+  font-size: 32px;
+  margin-top: 3px;
+  color: $red-orange;
+}
+
+.ranking-number-delimiter {
+  font-family: "Baloo2-SemiBold", "Roboto";
+  font-size: 32px;
+  background: linear-gradient(to right, $regular-orange, $red-orange);
+  margin-top: 22px;
+  margin-left: 3px;
+  margin-right: 3px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Hide the text color */
+  -webkit-text-fill-color: transparent;
+  /* For WebKit browsers */
+}
+
+.ranking-number-second {
+  font-family: "Baloo2-SemiBold", "Roboto";
+  font-size: 32px;
+  margin-top: 40px;
+  color: $regular-orange;
+}
+
+.good-clientprice {
+  border-top: 1px solid $light-gray-border;
+  grid-area: clientprice;
+  width: 180px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  padding-top: 2px;
+  font-size: 16px;
+  font-family: "Baloo2-Medium", "Roboto";
+  color: $dark-gray-background;
+}
+
+.good-clientpricevalue {
+  border-top: 1px solid $light-gray-border;
+  grid-area: clientpricevalue;
+  margin-left: -100px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding-top: 2px;
+  font-size: 16px;
+  font-family: "Baloo2-SemiBold", "Roboto";
+  font-weight: 600;
+  color: $regular-scarlet;
+}
+
+.good-lastcheck {
+  grid-area: lastcheck;
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+  color: $dark-gray-background;
+  font-size: 13px;
+  width: 150px;
+  font-family: "Baloo2-Medium", "Roboto";
+}
+
+.good-lastcheckvalue {
+  grid-area: lastcheckvalue;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  margin-top: 7px;
+  font-size: 13px;
+  font-family: "Baloo2-SemiBold", "Roboto";
+}
+
+.good-lastpricech {
+  color: $dark-gray-background;
+  font-size: 13px;
+  width: 250px;
+  font-family: "Baloo2-Medium", "Roboto";
+  grid-area: lastpricech;
+  // margin-top: 5px;
+}
+
+.good-lastpricechvalue {
+  grid-area: lastpricechvalue;
+  text-align: right;
+  // margin-top: 5px;
+  font-size: 13px;
+  font-family: "Baloo2-SemiBold", "Roboto";
+}

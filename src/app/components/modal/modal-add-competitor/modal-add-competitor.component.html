@@ -1,0 +1,62 @@
+<div class="modal-container">
+  <button class="close-button"
+          (click)="closeModal()">&times;</button>
+  <div class="title">
+    <h2>{{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.TITLE' | translate }}</h2>
+  </div>
+  <div class="content">
+    <div class="mode-switcher">
+      <a role="button"
+         class="mode-switcher-manually"
+         [class.mode-switcher-selected]="!isAutoMode"
+         (click)="switchMode(false)">{{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.MANUALLY' | translate }}
+      </a>
+      <a role="button"
+         class="mode-switcher-auto"
+         [class.mode-switcher-selected]="isAutoMode"
+         (click)="switchMode(true)">{{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.AUTOMATICALLY' | translate }}
+      </a>
+    </div>
+  </div>
+  <div *ngIf="!isAutoMode"
+       class="main-content-area">
+    <div class="auto-text-wrapper">
+      <div class="auto-text-1">
+        <img src="assets/icons/exclamation_mark_icon.svg"
+             class="excl-mark-icon"
+             alt="icon"> {{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.IF_YOU_DONT_KNOW' | translate }}
+      </div>
+    </div>
+    <div class="auto-link-and-input">
+      <div class="auto-enter-link">
+        <img src="assets/icons/chain_icon.svg"
+             class="chain-icon"
+             alt="icon"> {{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.ENTER_LINK' | translate }}
+      </div>
+      <input class="auto-link-input"
+             type="text"
+             [(ngModel)]="competitorUrl"
+             placeholder="https://competitorwebsite.com" />
+      <div style="height: 22px; color: red; margin-top: 10px;">
+        {{ errorMessage }}
+      </div>
+    </div>
+    <div style="display: flex;">
+      <a role="button"
+         (click)="addCompetitor()"
+         [class.margined]="isLoading"
+         class="btn-add-competitor">{{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.ADD_COMPETITOR' | translate }}</a>
+      <div class="small-spinner"
+           *ngIf="isLoading"></div>
+    </div>
+  </div>
+  <div *ngIf="isAutoMode"
+       class="main-content-area-auto">
+    <img src="assets/icons/yellow_clock_icon.svg"
+         class="clock-icon"
+         alt="icon">
+    <div class="in-development-text no-select">
+      {{ 'PAGES.COMPETITORS.MODAL_ADD_COMPETITOR.THE_FEATURE' | translate }}
+    </div>
+  </div>
+</div>

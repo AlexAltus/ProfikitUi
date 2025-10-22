@@ -1,0 +1,96 @@
+<div class="modal-container">
+  <button class="close-button"
+          (click)="closeModal()">&times;</button>
+  <div class="title">
+    <h2>{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TITLE' | translate }}</h2>
+  </div>
+  <div class="content">
+    <div class="mode-switcher">
+      <a role="button"
+         class="mode-switcher-manually"
+         [class.mode-switcher-selected]="!isAutoMode"
+         (click)="switchMode(false)">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TAB_MANUALLY' | translate }}
+      </a>
+      <a role="button"
+         class="mode-switcher-auto"
+         [class.mode-switcher-selected]="isAutoMode"
+         (click)="switchMode(true)">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TAB_AUTO' | translate }}
+      </a>
+    </div>
+  </div>
+  <div *ngIf="!isAutoMode"
+       class="main-content-area-manually">
+    <div class="caption-textarea-wrapper">
+      <div [className]="'textarea-caption ' + selectedLanguage()">
+        {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.TYPE_IN_COMPETITOR' | translate }}</div>
+      <div class="textarea-wrapper">
+        <textarea class="links-textarea"
+                  [(ngModel)]="rawLinks"></textarea>
+      </div>
+    </div>
+    <div class="file-selector-wrapper">
+      <div (click)="!selectedFile && fileInput.click()"
+           (dragover)="dragOver($event)"
+           (dragleave)="dragLeave($event)"
+           (drop)="!selectedFile && onFileDrop($event)"
+           class="file-div"
+           [class.not-allowed-cursor]="!!selectedFile"
+           [class.file-dragged-over]="isFileDraggedOver">
+        <img src="assets/icons/upload-file-icon.svg"
+             [class.blured-image]="!!selectedFile" />
+      </div>
+      <input type="file"
+             #fileInput
+             style="display: none;"
+             (change)="onFileSelected($event)" />
+      <div class="file-name-and-cross">
+        <div id="fileName"
+             class="file-name">{{selectedFile?.name}}</div>
+        <div *ngIf="!!selectedFile"
+             (click)="removeSelectedFile(fileInput)"
+             class="file-cross">x</div>
+      </div>
+      <!-- <a role="button"
+         class="btn-file-criterias">File criterias</a> -->
+      <a role="button"
+         (click)="parseLinks()"
+         class="btn-add-products">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ADD_PR_AND_PARSE' | translate }}</a>
+    </div>
+  </div>
+  <div *ngIf="isAutoMode"
+       class="main-content-area-auto">
+    <div [className]="'auto-text-wrapper ' + selectedLanguage()">
+      <div class="auto-text-1">
+        <img src="assets/icons/exclamation_mark_icon.svg"
+             class="excl-mark-icon"
+             alt="icon"> {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.IF_YOU_HAVE' | translate }}
+      </div>
+      <div class="auto-text-2">
+        <img src="assets/icons/exclamation_mark_yellow_icon.svg"
+             class="excl-mark-icon"
+             alt="icon"> {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.YOU_CAN_SCAN' | translate }} &nbsp;
+        <u>{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ONE_WEB_SITE' | translate }}</u>.
+        {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.IF_YOU_NEED' | translate }}
+        &nbsp;
+        <a class="support-link"
+           [routerLink]="['/analytics']">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SUPPORT' | translate }}</a>.
+      </div>
+    </div>
+    <div [className]="'auto-link-and-input ' + selectedLanguage()">
+      <div class="auto-enter-link">
+        <img src="assets/icons/chain_icon.svg"
+             class="chain-icon"
+             alt="icon">{{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.ENTER_LINK' | translate }}
+      </div>
+      <input class="auto-link-input"
+             type="text"
+             [(ngModel)]="urlToScrape"
+             placeholder="https://mywebsite.com" />
+    </div>
+    <a role="button"
+       (click)="scrapeAndParseLink()"
+       class="btn-add-products scrape-products">
+      {{ 'PAGES.PRODUCTS.COMPONENTS.MODAL_ADD_PRODUCT.SCRAPE_PRODUCTS' | translate }}
+    </a>
+  </div>
+</div>

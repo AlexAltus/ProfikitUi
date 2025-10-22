@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: profikit-clientui-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/whitelist-source-range: "95.216.161.227"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - portal.dev.profikit.com
+    secretName: dev-all-profikit-new-tls
+  rules:
+  - host: portal.dev.profikit.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: profikit-clientui-service
+            port:
+              number: 80

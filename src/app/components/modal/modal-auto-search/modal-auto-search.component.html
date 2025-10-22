@@ -1,0 +1,82 @@
+<div class="modal-container">
+  <button class="close-button"
+          style="right: 12px; top: 12px;"
+          (click)="close()">&times;</button>
+  <div class="title">
+    <h2>{{title | translate}}</h2>
+  </div>
+  <div class="content">
+    <simple-dropdown style="margin-top: 30px;"
+                     [label]="'MODAL_AUTO_SEARCH.SEARCH_COUNTRY_LABEL' | translate"
+                     [width]="'calc(100% - 40px)'"
+                     [items]="countries"
+                     [isError]="countryIsNotSelected"
+                     [selectedItem]="selectedCountry"
+                     [placeholder]="'MODAL_AUTO_SEARCH.SEARCH_COUNTRY_PLACEHOLDER' | translate"
+                     (itemSelected)="onCountrySelected($event)"
+                     [height]="'200px'">
+    </simple-dropdown>
+    <simple-dropdown style="margin-top: 20px;"
+                     [label]="'MODAL_AUTO_SEARCH.MAX_COMPETITORS_LABEL' | translate"
+                     [width]="'calc(100% - 40px)'"
+                     [items]="listOfCompetitorsNumber"
+                     [selectedItem]="selectedCompetitorsNumber"
+                     (itemSelected)="onMaxCompetitorsSelected($event)"
+                     [height]="'200px'">
+    </simple-dropdown>
+    <div class="checkbox-container auto-search">
+      <input type="checkbox"
+             id="addonly-checkbox"
+             [(ngModel)]="addOnlyIfInList" />
+      <label for="addonly-checkbox"
+             class="checkbox-label auto-search">
+        <span class="custom-checkbox"></span>
+        {{ 'MODAL_AUTO_SEARCH.ADD_ONLY_CHECKBOX' | translate}}
+      </label>
+    </div>
+    <div class="priority-list">
+      <div class="auto-link-and-input">
+        <div class="auto-enter-link">
+          <img src="assets/icons/chain_icon.svg"
+               class="chain-icon"
+               alt="icon"> {{ 'MODAL_AUTO_SEARCH.ENTER_LINK_LABEL' | translate }}
+        </div>
+        <input class="auto-link-input"
+               [(ngModel)]="enteredLink"
+               type="text" />
+      </div>
+      <div class="add-button-wrapper">
+        <a role="button"
+           class="add-button"
+           (click)="addLink()">
+          <div class="add-button-text">{{ 'MODAL_AUTO_SEARCH.ADD_BTN' | translate }}</div>
+        </a>
+      </div>
+    </div>
+    <div class="link-wrapper">
+      <div *ngIf="!!errorMessage"
+           class="error-message">
+        {{ errorMessage | translate }}
+      </div>
+      <div *ngFor="let link of links; let i = index;"
+           class="link-from-list">
+        <div>
+          {{ link }}
+        </div>
+        <img class="minus-icon"
+             (click)="removeLink(link)"
+             src="assets/icons/red_minus_icon.svg"
+             alt="icon">
+      </div>
+    </div>
+  </div>
+  <div class="btns-wrapper">
+    <a role="button"
+       class="btn"
+       (click)="startSearch()">
+      <div>
+        {{'MODAL_AUTO_SEARCH.START_SEARCH_BTN' | translate}}
+      </div>
+    </a>
+  </div>
+</div>

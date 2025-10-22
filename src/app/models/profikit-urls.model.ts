@@ -1,0 +1,34 @@
+export interface ProfikitUrls {
+  getProducts: string;
+  getSettings: string;
+  startWebSearch: string;
+  getProductById: string;
+  getReducedProducts: string;
+  assignProductsToCategory: string;
+  assignProductsToBrand: string;
+  getCompetitorsProductsList: string;
+  addLinks: string;
+  addCompetitorLinks: string;
+  scrapeAndParseLink: string;
+  getUserProfiles: string;
+  getUserTariff: string;
+  assignInitialTariff: string;
+  createUserProfile: string;
+  getCategories: string;
+  getBrands: string;
+  addCategory: string;
+  deleteCategory: string;
+  addBrands: string;
+  deleteBrand: string;
+  removeProducts: string;
+  removeProduct: string;
+  removeProductLink: string;
+  getStores: string;
+  getCompetitors: string;
+  addMyStore: string;
+  addCompetitor: string;
+  updateMyStore: string;
+  updateCompetitor: string;
+  removeMyStore: string;
+  removeCompetitor: string;
+}
